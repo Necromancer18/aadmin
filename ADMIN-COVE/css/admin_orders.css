@@ -1,0 +1,375 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f0e68c 0%, #d2b48c 50%, #a0855b 100%); /* Enhanced khaki gradient background with additional stops */
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* Add subtle coffee bean pattern overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 20% 80%, rgba(139, 115, 85, 0.1) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(139, 115, 85, 0.1) 0%, transparent 50%),
+                      radial-gradient(circle at 40% 40%, rgba(139, 115, 85, 0.1) 0%, transparent 50%);
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Add subtle coffee stain texture overlay */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(ellipse at 30% 70%, rgba(101, 67, 33, 0.05) 0%, transparent 70%),
+                      radial-gradient(ellipse at 70% 30%, rgba(101, 67, 33, 0.05) 0%, transparent 70%),
+                      radial-gradient(ellipse at 50% 50%, rgba(139, 115, 85, 0.03) 0%, transparent 80%);
+    background-size: 300px 300px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px; /* Slightly wider for modern look */
+    background: linear-gradient(180deg, #8b7355 0%, #7a6a4a 50%, #6b5b3e 100%); /* Enhanced khaki gradient with additional stops */
+    color: #fff;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.logo-wrapper {
+    text-align: center;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.sidebar-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 10px;
+    border: 3px solid #fff;
+}
+
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    margin: 0;
+}
+
+.sidebar ul {
+    list-style: none;
+    width: 100%;
+}
+
+.sidebar ul li a {
+    color: #fff;
+    text-decoration: none;
+    padding: 15px 10px;
+    display: block;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    margin-bottom: 5px;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background: linear-gradient(90deg, #a0855b, #8b7355); /* Lighter khaki gradient */
+    transform: translateX(5px);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    background: rgba(255,255,255,0.9); /* Semi-transparent white overlay */
+    border-radius: 20px 0 0 20px;
+    margin: 20px 0;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Headers */
+header h1 {
+    font-size: 2.5rem;
+    color: #6b5b3e;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+header p {
+    font-size: 1.1rem;
+    color: #8b7355;
+    margin-bottom: 30px;
+}
+
+/* Orders Section */
+.orders-section {
+    background: linear-gradient(135deg, #fff, #f5f5dc); /* White to khaki gradient */
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border: 1px solid #d2b48c;
+    animation: slideIn 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateX(-50px);
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.orders-section h2 {
+    font-size: 2rem;
+    color: #6b5b3e;
+    margin-bottom: 25px;
+    text-align: center;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #ff8c42, #e67e22);
+    color: #fff;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-left: 10px;
+    box-shadow: 0 5px 15px rgba(255, 140, 66, 0.3);
+}
+
+.section-header button:hover {
+    background: linear-gradient(90deg, #e67e22, #d35400);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 140, 66, 0.4);
+}
+
+/* Tables */
+.orders-table, .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.orders-table th, .orders-table td,
+.summary-table th, .summary-table td {
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.orders-table th, .summary-table th {
+    background: linear-gradient(90deg, #8b7355, #6b5b3e);
+    color: #fff;
+    font-weight: 600;
+}
+
+.orders-table tbody tr:hover,
+.summary-table tbody tr:hover {
+    background-color: #f5f5dc;
+}
+
+.summary-table th, .summary-table td {
+    background-color: #f7f4ea;
+    color: #6b5b3e;
+}
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #fff, #f5f5dc);
+    margin: 5% auto;
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    border: 2px solid #d2b48c;
+}
+
+.modal .close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #6b5b3e;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal .close:hover {
+    color: #ff8c42;
+    transform: scale(1.1);
+}
+
+.modal-actions {
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.modal-actions button:first-child {
+    background: linear-gradient(90deg, #ff8c42, #e67e22);
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(255, 140, 66, 0.3);
+}
+
+.modal-actions button:first-child:hover {
+    background: linear-gradient(90deg, #e67e22, #d35400);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 140, 66, 0.4);
+}
+
+.modal-actions button:last-child {
+    background: #ccc;
+    color: #333;
+}
+
+.modal-actions button:last-child:hover {
+    background: #bbb;
+}
+
+/* Filters */
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filters select {
+    padding: 8px 12px;
+    border: 1px solid #6b5b3e;
+    border-radius: 8px;
+    background: #fff;
+    color: #6b5b3e;
+    font-weight: 500;
+    transition: border-color 0.3s ease;
+}
+
+.filters select:focus {
+    outline: none;
+    border-color: #ff8c42;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 20px;
+    }
+    
+    .sidebar ul {
+        display: flex;
+        width: auto;
+    }
+    
+    .sidebar ul li {
+        margin: 0 10px;
+    }
+    
+    .main-content {
+        margin: 0;
+        border-radius: 0;
+    }
+    
+    .orders-section {
+        padding: 20px;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .section-header button {
+        margin: 5px 0;
+    }
+    
+    .tables {
+        overflow-x: auto;
+    }
+    
+    .orders-table, .summary-table {
+        min-width: 600px;
+    }
+}

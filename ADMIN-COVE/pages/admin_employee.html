@@ -1,0 +1,160 @@
+swor<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Employee Management | COVE Coffee</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="../css/admin_employee.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo-wrapper">
+        <img src="../img/COVE-LOGO-removebg-preview.png" class="sidebar-logo">
+        <h2 class="logo-text">COVE Admin</h2>
+    </div>
+    <ul>
+        <li><a href="admin-landing.html">Dashboard</a></li>
+        <li><a href="admin_orders.html">Sales</a></li>
+        <li><a href="admin_products.html">Products</a></li>
+        <li><a href="admin_employee.html" class="active">Employees</a></li>
+        <li><a href="../index.html">Logout</a></li>
+    </ul>
+</div>
+
+<!-- MAIN -->
+<div class="main-content">
+<header>
+    <h1>Employees</h1>
+</header>
+
+<section class="employees-section">
+    <div class="section-header">
+        <h2>Employee List</h2>
+        <button onclick="showEmployeeModal()">Add Employee</button>
+    </div>
+
+    <div class="filters">
+        <input type="text" id="employeeSearch" placeholder="Search by name..." oninput="renderEmployees()">
+    </div>
+
+    <table id="employeesTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Contact</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</section>
+</div>
+
+<!-- EMPLOYEE MODAL -->
+<div id="employeeModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeEmployeeModal()">&times;</span>
+        <h2 id="employeeModalTitle">Add Employee</h2>
+        <input type="text" id="empName" placeholder="Employee Name">
+        <input type="text" id="empRole" placeholder="Role (e.g., Barista)">
+        <input type="text" id="empContact" placeholder="Contact (Phone/Email)">
+        <button onclick="saveEmployee()">Save</button>
+    </div>
+</div>
+
+<script>
+let employees = JSON.parse(localStorage.getItem('employees')) || [];
+let editingEmpIndex = null;
+
+// Render employee table
+function renderEmployees(){
+    const tbody = document.querySelector('#employeesTable tbody');
+    const search = document.getElementById('employeeSearch').value.toLowerCase();
+    tbody.innerHTML = '';
+
+    employees.forEach((emp, index) => {
+        if(!search || emp.name.toLowerCase().includes(search)){
+            tbody.innerHTML += `<tr>
+                <td>${emp.name}</td>
+                <td>${emp.role}</td>
+                <td>${emp.contact}</td>
+                <td>
+                    <button class="edit-btn" onclick="editEmployee(${index})">Edit</button>
+                    <button class="delete-btn" onclick="deleteEmployee(${index})">Delete</button>
+                </td>
+            </tr>`;
+        }
+    });
+}
+
+// Show add modal
+function showEmployeeModal(){
+    editingEmpIndex = null;
+    document.getElementById('employeeModalTitle').textContent = 'Add Employee';
+    document.getElementById('empName').value = '';
+    document.getElementById('empRole').value = '';
+    document.getElementById('empContact').value = '';
+    document.getElementById('employeeModal').style.display = 'flex';
+}
+
+// Close modal
+function closeEmployeeModal(){
+    document.getElementById('employeeModal').style.display = 'none';
+}
+
+// Save employee
+function saveEmployee(){
+    const name = document.getElementById('empName').value.trim();
+    const role = document.getElementById('empRole').value.trim();
+    const contact = document.getElementById('empContact').value.trim();
+
+    if(!name || !role || !contact){
+        alert('Please fill all fields.');
+        return;
+    }
+
+    const employee = {name, role, contact};
+
+    if(editingEmpIndex !== null){
+        employees[editingEmpIndex] = employee;
+    } else {
+        employees.push(employee);
+    }
+
+    localStorage.setItem('employees', JSON.stringify(employees));
+    closeEmployeeModal();
+    renderEmployees();
+}
+
+// Edit employee
+function editEmployee(index){
+    editingEmpIndex = index;
+    const emp = employees[index];
+    document.getElementById('employeeModalTitle').textContent = 'Edit Employee';
+    document.getElementById('empName').value = emp.name;
+    document.getElementById('empRole').value = emp.role;
+    document.getElementById('empContact').value = emp.contact;
+    document.getElementById('employeeModal').style.display = 'flex';
+}
+
+// Delete employee
+function deleteEmployee(index){
+    if(confirm('Delete this employee?')){
+        employees.splice(index,1);
+        localStorage.setItem('employees', JSON.stringify(employees));
+        renderEmployees();
+    }
+}
+
+// Initial render
+renderEmployees();
+</script>
+
+</body>
+</html>

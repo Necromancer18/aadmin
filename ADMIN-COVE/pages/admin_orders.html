@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sales Inventory | COVE Coffee</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="../css/admin_orders.css">
+
+
+
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="logo-wrapper">
+        <img src="../img/COVE-LOGO-removebg-preview.png" alt="COVE Logo" class="sidebar-logo">
+        <h2 class="logo-text">COVE Admin</h2>
+    </div>
+    <ul>
+        <li><a href="admin-landing.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="admin_orders.html" class="active"><i class="fas fa-chart-line"></i> Sales</a></li>
+        <li><a href="admin_products.html"><i class="fas fa-box"></i> Products</a></li>
+        <li><a href="admin_employee.html"><i class="fas fa-users"></i> Employees</a></li>
+        <li><a href="../index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+<header>
+    <h1>Sales Inventory</h1>
+    <p id="currentDate"></p>
+</header>
+
+<section class="orders-section">
+    <div class="section-header">
+        <h2><i class="fas fa-calendar-day"></i> Today's Transactions</h2>
+        <div>
+            <button onclick="showPinModal()"><i class="fas fa-forward"></i> Next Day Sales</button>
+            <button onclick="printToday()"><i class="fas fa-print"></i> Print End-of-Day</button>
+            <button onclick="showReport('monthly')"><i class="fas fa-calendar-alt"></i> Monthly Report</button>
+            <button onclick="showReport('yearly')"><i class="fas fa-calendar-check"></i> Yearly Report</button>
+        </div>
+    </div>
+
+    <!-- Today's Sales Table -->
+    <table class="orders-table" id="todayTable">
+        <thead>
+            <tr>
+                <th>Order #</th>
+                <th>Date & Time</th>
+                <th>Items</th>
+                <th>Size</th>
+                <th>Payment</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <!-- Today's Sales Totals -->
+    <table class="summary-table">
+        <thead>
+            <tr>
+                <th>Cash Total</th>
+                <th>GCash Total</th>
+                <th>Overall Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>₱<span id="cashTotal">0</span></td>
+                <td>₱<span id="gcashTotal">0</span></td>
+                <td>₱<span id="overallTotal">0</span></td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="orders-section">
+    <h2>All Transactions (Permanent Record)</h2>
+    <table class="orders-table" id="allTable">
+        <thead>
+            <tr>
+                <th>Order #</th>
+                <th>Date & Time</th>
+                <th>Items</th>
+                <th>Size</th>
+                <th>Payment</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</section>
+</div>
+
+<!-- PIN MODAL -->
+<div id="pinModal" class="modal">
+    <div class="modal-content">
+        <h2>Admin PIN Required</h2>
+        <input type="password" id="adminPin" placeholder="Enter PIN">
+        <div class="modal-actions">
+            <button onclick="verifyPin()">Confirm</button>
+            <button onclick="closePinModal()">Cancel</button>
+        </div>
+        <p id="pinError" style="color:red;"></p>
+    </div>
+</div>
+
+<!-- REPORT MODAL -->
+<div id="reportModal" class="modal">
+    <div class="modal-content">
+        <h2 id="reportTitle"></h2>
+
+        <div class="filters">
+            <select id="monthSelect"></select>
+            <select id="yearSelect"></select>
+        </div>
+
+        <table class="orders-table" id="reportTable">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Date & Time</th>
+                    <th>Items</th>
+                    <th>Size</th>
+                    <th>Payment</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody id="reportBody"></tbody>
+        </table>
+
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>Cash Total</th>
+                    <th>GCash Total</th>
+                    <th>Overall Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>₱<span id="reportCashTotal">0</span></td>
+                    <td>₱<span id="reportGcashTotal">0</span></td>
+                    <td>₱<span id="reportOverallTotal">0</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="modal-actions">
+            <button onclick="closeReport()">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// --- INITIAL SETUP ---
+let orderCount = parseInt(localStorage.getItem('orderCount')) || 1001;
+let cashTotal = 0;
+let gcashTotal = 0;
+const adminPinCode = "1234";
+
+function getCurrentDate() {
+    const today = new Date();
+    return `${today.toDateString()} (9:00 AM - 10:00 PM)`;
+}
+document.getElementById('currentDate').textContent = "Business Date: " + getCurrentDate();
+
+let todayOrders = [];
+let allOrders = JSON.parse(localStorage.getItem('allOrders')) || [];
+
+// --- ADD ORDER ---
+function addOrder(items, size, payment, total){
+    total = parseFloat(total);
+    const date = new Date().toISOString(); // ISO for reliable parsing
+    const order = {id: orderCount, date, items, size, payment, total};
+    todayOrders.push(order);
+    allOrders.push(order);
+    localStorage.setItem('allOrders', JSON.stringify(allOrders));
+    orderCount++;
+    localStorage.setItem('orderCount', orderCount);
+    renderTables();
+}
+
+// --- RENDER TABLES ---
+function renderTables(){
+    const todayBody = document.querySelector('#todayTable tbody');
+    const allBody = document.querySelector('#allTable tbody');
+    todayBody.innerHTML = '';
+    allBody.innerHTML = '';
+    cashTotal = 0; gcashTotal = 0;
+
+    todayOrders.forEach(order=>{
+        todayBody.innerHTML += tableRow(order);
+        allBody.innerHTML += tableRow(order);
+        if(order.payment==="Cash") cashTotal += order.total;
+        else gcashTotal += order.total;
+    });
+
+    document.getElementById('cashTotal').textContent = cashTotal.toFixed(2);
+    document.getElementById('gcashTotal').textContent = gcashTotal.toFixed(2);
+    document.getElementById('overallTotal').textContent = (cashTotal + gcashTotal).toFixed(2);
+}
+
+function tableRow(order){
+    return `<tr>
+        <td>${order.id}</td>
+        <td>${new Date(order.date).toLocaleString()}</td>
+        <td>${order.items}</td>
+        <td>${order.size}</td>
+        <td>${order.payment}</td>
+        <td>₱${order.total.toFixed(2)}</td>
+    </tr>`;
+}
+
+// --- PIN MODAL ---
+function showPinModal(){ 
+    document.getElementById('pinModal').style.display='flex'; 
+    document.body.style.overflow = 'hidden';
+}
+function closePinModal(){ 
+    document.getElementById('pinModal').style.display='none'; 
+    document.getElementById('pinError').textContent=''; 
+    document.body.style.overflow = '';
+}
+function verifyPin(){
+    const pin = document.getElementById('adminPin').value;
+    if(pin === adminPinCode){
+        todayOrders = [];
+        renderTables();
+        closePinModal();
+        alert("Next day sales started!");
+    } else {
+        document.getElementById('pinError').textContent='Incorrect PIN!';
+    }
+}
+
+// --- PRINT ---
+function printToday(){
+    let printContent = `<style>
+        body{font-family:'Poppins',sans-serif; background:#f7f4ea; margin:20px;}
+        table{width:100%; border-collapse:collapse;}
+        th,td{border:1px solid #ddd; padding:10px; text-align:center;}
+        th{background-color:#6b5b3e; color:#fff;}
+    </style>`;
+    printContent += "<h2>End of Day Report</h2>";
+    printContent += `<p>Date: ${getCurrentDate()}</p>`;
+    printContent += document.getElementById('todayTable').outerHTML;
+    printContent += `<table border='1' style='width:100%; margin-top:10px;'>
+                        <tr><th>Cash Total</th><th>GCash Total</th><th>Overall Total</th></tr>
+                        <tr><td>₱${cashTotal.toFixed(2)}</td><td>₱${gcashTotal.toFixed(2)}</td><td>₱${(cashTotal+gcashTotal).toFixed(2)}</td></tr>
+                     </table>`;
+    const win = window.open('', '', 'height=700,width=900');
+    win.document.write(printContent);
+    win.document.close();
+    win.print();
+}
+
+// --- REPORTS ---
+function showReport(type){
+    populateMonthYear();
+    const now = new Date();
+    let filtered = allOrders.filter(o => {
+        const orderDate = new Date(o.date);
+        if(type==="monthly") return orderDate.getMonth()===now.getMonth() && orderDate.getFullYear()===now.getFullYear();
+        else return orderDate.getFullYear()===now.getFullYear();
+    });
+
+    let tbody = document.getElementById('reportBody');
+    tbody.innerHTML = '';
+    let cash=0, gcash=0;
+    filtered.forEach(o=>{
+        tbody.innerHTML += tableRow(o);
+        if(o.payment==="Cash") cash+=o.total;
+        else gcash+=o.total;
+    });
+
+    document.getElementById('reportTitle').textContent = type==="monthly"?"Monthly Sales Report":"Yearly Sales Report";
+    document.getElementById('reportCashTotal').textContent = cash.toFixed(2);
+    document.getElementById('reportGcashTotal').textContent = gcash.toFixed(2);
+    document.getElementById('reportOverallTotal').textContent = (cash+gcash).toFixed(2);
+
+    document.getElementById('reportModal').style.display='flex';
+    document.body.style.overflow='hidden';
+}
+
+function closeReport(){ 
+    document.getElementById('reportModal').style.display='none';
+    document.body.style.overflow='';
+}
+
+// --- MONTH/YEAR SELECTS ---
+function populateMonthYear(){
+    const monthSelect = document.getElementById('monthSelect');
+    const yearSelect = document.getElementById('yearSelect');
+    monthSelect.innerHTML = '';
+    for(let i=0;i<12;i++){
+        monthSelect.innerHTML += `<option value="${i}">${new Date(0, i).toLocaleString('default', {month:'long'})}</option>`;
+    }
+    yearSelect.innerHTML = '';
+    const yearNow = new Date().getFullYear();
+    for(let y=yearNow; y>=2023; y--){
+        yearSelect.innerHTML += `<option value="${y}">${y}</option>`;
+    }
+}
+
+// --- SAMPLE DATA ---
+if(allOrders.length===0){
+    addOrder("Latte, Croissant", "12oz", "Cash", 180);
+    addOrder("Americano", "16oz", "GCash", 220);
+    addOrder("Milk Tea", "12oz", "Cash", 150);
+} else {
+    renderTables();
+}
+</script>
+</body>
+</html>

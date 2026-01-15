@@ -1,0 +1,220 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: #c9c2a3; /* khaki */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Bubble background shapes */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+        }
+.employee-btn-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #6b5b3e;
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.employee-btn-link:hover {
+    background: #5a4b33;
+}
+
+        .bubble.one {
+            width: 300px;
+            height: 300px;
+            top: -80px;
+            left: -80px;
+        }
+
+        .bubble.two {
+            width: 220px;
+            height: 220px;
+            bottom: -60px;
+            right: -60px;
+        }
+
+        .bubble.three {
+            width: 150px;
+            height: 150px;
+            bottom: 120px;
+            left: -50px;
+        }
+
+        /* Main container */
+        .container {
+            background: #f7f4ea;
+            padding: 50px 40px;
+            width: 350px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            z-index: 1;
+        }
+
+        /* Logo */
+        .logo {
+            width: 150px;
+            height: 150px;
+            background: #ffffff;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #6b5b3e;
+            line-height: 1.1;
+        }
+
+        .logo span {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #8a7a55;
+        }
+
+        /* Buttons */
+        .login-buttons {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .login-buttons button {
+            padding: 14px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+         body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Splash screen */
+        .splash {
+            position: fixed;
+            inset: 0;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            cursor: pointer;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .splash.hide {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+
+        .splash-logo h1 {
+            font-size: 80px;
+            letter-spacing: 6px;
+            margin: 0;
+            color: #fff;
+        }
+
+        .splash-logo span {
+            display: block;
+            text-align: center;
+            letter-spacing: 4px;
+            font-size: 18px;
+            color: #c9c9c9;
+        }
+
+        /* Main content hidden initially */
+        .container {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+       /* Base button design (used by BOTH buttons) */
+.employee-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none; /* REQUIRED for <a> */
+  transition: background 0.3s ease;
+}
+
+/* Admin color override */
+.admin-btn {
+  background: #6b5b3e;
+  color: #ffffff;
+}
+
+/* Admin hover */
+.admin-btn:hover {
+  background: #5a4b33;
+}
+
+        /* Footer text */
+        .footer {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #7a6c4f;
+        }
+.splash-logo {
+    text-align: center;
+}
+
+.splash-img {
+    width: 180px;          /* adjust size */
+    max-width: 60%;
+    margin-bottom: 20px;
+    animation: fadeIn 1.2s ease;
+}
+
+/* Optional soft animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
